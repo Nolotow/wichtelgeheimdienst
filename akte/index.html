@@ -14,9 +14,12 @@
 <main class="file-shell">
 <header class="agency-header"><img alt="WWG" class="logo" src="/assets/wwg-logo.png"/><div><div class="agency-name">Weihnachtswichtelgeheimdienst · WWG</div><div class="agency-unit" id="unitText">Zentrale Dienststelle Weihnachtliche Aufklärung (ZeDiWAu)</div></div></header>
 <section class="classification"><div class="classification-line"></div><h1 id="classTitle">VERSCHLUSSSACHE</h1><div class="classification-line"></div></section>
-<section class="metadata"><div class="meta-row"><span id="caseLabel">Aktenzeichen</span><strong id="caseId">–</strong></div><div class="meta-row"><span id="categoryLabel">Kategorie</span><strong id="categoryValue">Individuelle Weihnachtszuteilung</strong></div><div class="meta-row"><span id="stateLabel">Status</span><strong id="fileState">Authentifizierung ausstehend</strong></div></section>
-<div class="divider"></div>
-<section class="system-panel"><div class="system-label" id="protocolLabel">ZUGRIFFSPROTOKOLL</div><div class="status" id="status">Zugangsdaten werden geladen …</div><div class="progress"><span id="progress"></span></div></section>
+<section class="case-head">
+  <div class="case-reference"><span id="caseLabel">Aktenzeichen</span><strong id="caseId">–</strong><span class="case-separator">·</span><strong class="case-category" id="categoryValue">Individuelle Weihnachtszuteilung</strong></div>
+  <div class="case-state"><span class="status-dot"></span><span id="fileState">Authentifizierung ausstehend</span></div>
+  <span class="visually-hidden" id="categoryLabel">Kategorie</span><span class="visually-hidden" id="stateLabel">Status</span>
+</section>
+<details class="system-panel" id="securityDetails" open><summary><span id="securitySummary">Zugriffs- und Sicherheitsvermerk</span><span aria-hidden="true">⌄</span></summary><div class="system-panel-body"><div class="system-label" id="protocolLabel">ZUGRIFFSPROTOKOLL</div><div class="status" id="status">Zugangsdaten werden geladen …</div><div class="progress"><span id="progress"></span></div></div></details>
 <form class="case-login" hidden id="caseLoginForm">
   <label for="casePassword" id="passwordLabel">Persönliches Aktenkennwort</label>
   <input id="casePassword" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required/>
@@ -24,29 +27,46 @@
   <div class="login-result" id="loginResult" role="status" aria-live="polite"></div>
 </form>
 <section class="personal-office" hidden id="personalOffice">
-  <div class="office-status"><span class="status-dot"></span><div><div class="system-label" id="officeLabel">PERSÖNLICHE DIENSTSTELLE</div><strong id="officeState">Dienstzugang hergestellt</strong></div></div>
+  <div class="office-status"><div><div class="system-label" id="officeLabel">PERSÖNLICHE DIENSTSTELLE</div><strong id="officeState">Dienstzugang hergestellt</strong></div><span class="office-code">WWG · PERS</span></div>
   <section class="career-summary" id="careerSummary">
     <div class="order-preview"><div class="order-stack" id="orderStack"><img src="/assets/orden/grundorden.png" alt=""/><img class="order-layer" data-layer="rays" src="/assets/orden/strahlen.png" alt=""/><img class="order-layer" data-layer="fir" src="/assets/orden/tannenzweige.png" alt=""/><img class="order-layer" data-layer="laurel" src="/assets/orden/lorbeer.png" alt=""/><img class="order-layer" data-layer="jewel" alt=""/><img class="order-layer" data-layer="crown" alt=""/><span class="star-slot star-slot-1"></span><span class="star-slot star-slot-2"></span><span class="star-slot star-slot-3"></span><span class="star-slot star-slot-4"></span></div><div><span id="orderLabel">DIENSTORDEN</span><strong id="orderValue">Ordensstufe 0</strong><small id="orderProgress">0/1</small></div></div>
     <div class="career-data">
       <div><span id="departmentLabel">Abteilung</span><strong id="departmentValue">Noch nicht zugeteilt</strong></div>
-      <div><span id="careerLabel">Laufbahnstufe</span><strong id="careerValue">Dienstanwärter</strong></div>
+      <div id="careerRow" hidden><span id="careerLabel">Laufbahnstufe</span><strong id="careerValue"></strong></div>
       <div><span id="promotionLabel">Beförderungsstufe</span><strong id="promotionValue">0</strong></div>
     </div>
   </section>
   <section class="mission-card">
-    <div class="system-label" id="missionLabel">AKTUELLER AUFTRAG</div>
-    <div class="mission-meta"><span id="missionCategory">–</span><span id="missionDuration">–</span></div>
+    <div class="mission-heading"><div class="system-label" id="missionLabel">AKTUELLER AUFTRAG</div><div class="mission-meta"><span id="missionCategory">–</span><span id="missionDuration">–</span></div></div>
     <h2 id="missionTitle">Auftrag wird geladen …</h2>
-    <p id="missionText">Aufträge gelten ausschließlich innerhalb des aktuellen Wichtelkreises. Ein Nachweis ist nicht erforderlich.</p>
+    <details class="mission-rules"><summary id="missionRulesSummary">Auftragsbestimmungen</summary><p id="missionText">Aufträge gelten ausschließlich innerhalb des aktuellen Wichtelkreises. Ein Nachweis ist nicht erforderlich.</p></details>
     <div class="mission-actions"><button class="tap" id="completeTaskBtn" type="button">AUFTRAG AUSGEFÜHRT</button><button class="tap secondary" id="skipTaskBtn" type="button">ANDEREN AUFTRAG ANFORDERN</button></div>
     <div class="mission-batch"><span id="batchLabel">Entscheidungen in diesem Durchgang</span><strong id="batchValue">0/5</strong></div>
     <div class="login-result" id="gameResult" role="status" aria-live="polite"></div>
   </section>
+  <div class="functions-heading"><div class="system-label" id="functionsLabel">AKTENFUNKTIONEN</div><p id="functionsNote">Verfügbare Bereiche der persönlichen Dienstakte</p></div>
   <nav class="office-actions" aria-label="Aktenbereiche">
-    <button class="office-action primary-action" id="openFileBtn" type="button"><span id="openFileTitle">AKTE ENTSIEGELN</span><small id="openFileNote">Weihnachtszuteilung öffnen</small></button>
-    <button class="office-action" type="button" disabled><span id="longMissionTitle">LANGZEITMISSIONEN</span><small id="longMissionNote">Noch nicht aktiviert</small></button>
-    <button class="office-action" id="careerBtn" type="button"><span id="careerButtonTitle">DIENSTLAUFBAHN / ORDEN</span><small id="careerButtonNote">Aktuellen Dienststand anzeigen</small></button>
+    <button class="office-action" id="missionBtn" type="button"><b>01</b><span><strong id="missionFunctionTitle">AUFTRÄGE</strong><small id="missionFunctionNote">Aktuellen Auftrag bearbeiten</small></span><em id="missionFunctionState">OFFEN</em></button>
+    <button class="office-action primary-action" id="openFileBtn" type="button"><b>02</b><span><strong id="openFileTitle">WEIHNACHTSZUTEILUNG</strong><small id="openFileNote">Persönliche Akte entsiegeln</small></span><em aria-hidden="true">→</em></button>
+    <button class="office-action" type="button" disabled><b>03</b><span><strong id="longMissionTitle">LANGZEITMISSIONEN</strong><small id="longMissionNote">Besondere Missionen</small></span><em id="longMissionState">GESPERRT</em></button>
+    <button class="office-action" id="careerBtn" type="button"><b>04</b><span><strong id="careerButtonTitle">DIENSTLAUFBAHN</strong><small id="careerButtonNote">Orden und Beförderungen</small></span><em aria-hidden="true">→</em></button>
   </nav>
+</section>
+<section class="career-file" id="careerFile" hidden aria-labelledby="careerFileTitle">
+  <div class="career-file-header">
+    <div><div class="system-label" id="careerFileKicker">DIENSTAKTE · LAUFBAHN</div><h2 id="careerFileTitle">Dienstlaufbahn und Orden</h2></div>
+    <button class="career-close" id="careerCloseBtn" type="button" aria-label="Dienstakte schließen">×</button>
+  </div>
+  <div class="career-file-body">
+    <div class="career-order-large" id="careerOrderLarge" aria-hidden="true"></div>
+    <div class="career-file-data">
+      <div><span id="careerFileOrderLabel">Aktueller Dienstorden</span><strong id="careerFileOrderValue">Ordensstufe 0</strong></div>
+      <div><span id="careerFileProgressLabel">Fortschritt</span><strong id="careerFileProgressValue">0/1</strong></div>
+      <div id="careerFileRankRow" hidden><span id="careerFileRankLabel">Dienstgrad</span><strong id="careerFileRankValue"></strong></div>
+      <div><span id="careerFilePromotionLabel">Beförderungsstufe</span><strong id="careerFilePromotionValue">0</strong></div>
+    </div>
+  </div>
+  <button class="tap secondary career-file-close" id="careerFileCloseBtn" type="button">DIENSTAKTE SCHLIESSEN</button>
 </section>
 <button class="tap" hidden id="tapBtn" type="button">AKTE ENTSIEGELN</button>
 <section class="jurisdiction-transfer" hidden id="jurisdictionTransfer" aria-live="polite">
