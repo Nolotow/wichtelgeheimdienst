@@ -49,6 +49,21 @@
   </nav>
 </section>
 <button class="tap" hidden id="tapBtn" type="button">AKTE ENTSIEGELN</button>
+<section class="jurisdiction-transfer" hidden id="jurisdictionTransfer" aria-live="polite">
+  <div class="system-label">ATUALIZAÇÃO DE JURISDIÇÃO</div>
+  <h2>TRANSFERÊNCIA INTERNACIONAL DE COMPETÊNCIA NATALINA</h2>
+  <div class="transfer-log">
+    <div class="transfer-step" id="transferStep1"><span>Verificando jurisdição anterior …</span><strong>SÃO PAULO · REPÚBLICA FEDERATIVA DO BRASIL</strong></div>
+    <div class="transfer-step" id="transferStep2"><span>Transferindo o processo ao setor europeu …</span><strong>BARCELONA · CATALUNYA · REINO DA ESPANHA</strong></div>
+    <div class="transfer-step" id="transferStep3"><span>Competência territorial atualizada.</span><strong>A responsabilidade material permanece com a ZeDiWAu.</strong></div>
+  </div>
+  <div class="transfer-progress"><span id="transferProgress"></span></div>
+  <div class="transfer-result" hidden id="transferResult">
+    <strong>TRANSFERÊNCIA CONCLUÍDA</strong>
+    <p>A transferência territorial não altera a condição da titular como participante do procedimento natalino.</p>
+  </div>
+  <button class="tap" hidden id="acceptTransferBtn" type="button">RECEBER PROCESSO E ABRIR SERVIÇO</button>
+</section>
 <section class="authorization" hidden id="authorization"><div class="stamp" id="stamp">FREIGABE<br/>BESTÄTIGT</div><div><div class="section-kicker" id="decisionLabel">ZUGRIFFSENTSCHEIDUNG</div><p id="decisionText">Der Zugriff auf die vorliegende Wichtelakte wurde freigegeben.</p></div></section>
 <section class="reveal" hidden id="reveal"><div class="section-kicker" id="assignmentKicker">WEIHNACHTLICHE ZUTEILUNG BESTÄTIGT</div><div class="label" id="assignmentLabel">Die der vorliegenden Akte zugeteilte Zielperson lautet</div><div class="name" id="name"></div><div class="seal-note" id="sealNote">Identität ausschließlich für die berechtigte Person freigegeben.</div></section>
 <footer class="file-footer" id="footerText">WWG · ZeDiWAu · Aufruf unterliegt der weihnachtlichen Geheimhaltung.</footer>

@@ -23,6 +23,21 @@ body{padding:20px}
 .progress span{display:block;height:100%;width:10%;background:#b9c9bf;transition:width .6s ease}
 .tap{display:block;width:100%;margin:18px 0 0;border:1px solid #dfe6e1;background:#dfe6e1;color:#07110d;padding:13px 15px;font-weight:900;letter-spacing:.09em;cursor:pointer}
 .tap[hidden]{display:none}
+.jurisdiction-transfer{border:1px solid var(--line);margin-top:18px;padding:18px;background:#030805}
+.jurisdiction-transfer[hidden]{display:none}
+.jurisdiction-transfer h2{margin:10px 0 18px;font-size:clamp(.95rem,3.8vw,1.25rem);line-height:1.35;letter-spacing:.11em}
+.transfer-log{display:grid;gap:8px}
+.transfer-step{border-left:2px solid #3b4d43;padding:8px 0 8px 12px;opacity:.25;transform:translateY(3px);transition:opacity .35s ease,transform .35s ease,border-color .35s ease}
+.transfer-step.active{opacity:1;transform:none;border-color:#b9c9bf}
+.transfer-step span,.transfer-step strong{display:block}
+.transfer-step span{color:var(--muted);font-size:.75rem}
+.transfer-step strong{margin-top:5px;font-size:.78rem;line-height:1.4;letter-spacing:.04em}
+.transfer-progress{height:4px;background:#18251f;margin-top:16px;overflow:hidden}
+.transfer-progress span{display:block;width:0;height:100%;background:#b9c9bf;transition:width .65s ease}
+.transfer-result{margin-top:17px;border-top:1px solid var(--line);padding-top:15px}
+.transfer-result[hidden]{display:none}
+.transfer-result>strong{font-size:.82rem;letter-spacing:.11em}
+.transfer-result p{margin:8px 0 0;color:var(--muted);font-size:.78rem;line-height:1.55}
 .authorization,.reveal{border:1px solid var(--line);margin-top:18px;padding:18px}
 .authorization{display:flex;align-items:center;gap:16px}
 .stamp{border:2px solid #a6b9ad;padding:8px;font-weight:900;font-size:.76rem;letter-spacing:.08em;transform:rotate(-2deg);text-align:center}

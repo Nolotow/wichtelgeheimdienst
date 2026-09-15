@@ -28,7 +28,7 @@
     if(!/^WWG-[A-Z]{3}-\d{4}-\d{3}$/.test(caseId)||!API)return false;
     try{const d=await api('/case/resolve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId})});if(['de','pt','en'].includes(d.language))lang=d.language;applyLanguage();return true}catch{return false}
   }
-  function showLogin(message=''){applyLanguage();E('caseLoginForm').hidden=false;E('personalOffice').hidden=true;E('tapBtn').hidden=true;E('logoutBtn').hidden=true;E('status').textContent=t().pending;E('fileState').textContent=t().pending;E('loginResult').textContent=message;E('progress').style.width='10%'}
+  function showLogin(message=''){applyLanguage();E('caseLoginForm').hidden=false;E('personalOffice').hidden=true;E('tapBtn').hidden=true;E('logoutBtn').hidden=true;E('openFileBtn').disabled=false;E('jurisdictionTransfer').hidden=true;E('status').textContent=t().pending;E('fileState').textContent=t().pending;E('loginResult').textContent=message;E('progress').style.width='10%'}
   async function establish(){
     E('caseId').textContent=caseId||'–';
     if(!(await loadPublicLanguage())){showLogin(t().unknown);return}
@@ -55,13 +55,22 @@
   async function decide(kind){if(!gameState)return;E('completeTaskBtn').disabled=true;E('skipTaskBtn').disabled=true;E('gameResult').textContent=gt().gameLoading;try{const state=await api(`/game/task/${kind}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({taskId:gameState.currentTask.id,stateVersion:gameState.stateVersion})});renderGame(state,gt().saved)}catch(err){if(err.status===409)await loadGame();else{E('gameResult').textContent=gt().gameError;E('completeTaskBtn').disabled=false;E('skipTaskBtn').disabled=false}}}
   E('completeTaskBtn').addEventListener('click',()=>decide('complete'));
   E('skipTaskBtn').addEventListener('click',()=>decide('skip'));
+  let pendingTransferData=null;
+  function showAssignment(data){
+    E('name').textContent=data.targetName||t().none;E('authorization').hidden=false;E('reveal').hidden=false;E('status').textContent=t().done;E('fileState').textContent=t().open;E('progress').style.width='100%';E('openFileBtn').disabled=false;window.WWG_TRACK?.('reveal');E('reveal').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  async function runJurisdictionTransfer(data){
+    pendingTransferData=data;const panel=E('jurisdictionTransfer');panel.hidden=false;E('transferResult').hidden=true;E('acceptTransferBtn').hidden=true;E('transferProgress').style.width='0';for(const id of ['transferStep1','transferStep2','transferStep3'])E(id).classList.remove('active');panel.scrollIntoView({behavior:'smooth',block:'center'});
+    await sleep(500);E('transferStep1').classList.add('active');E('transferProgress').style.width='28%';await sleep(850);E('transferStep2').classList.add('active');E('transferProgress').style.width='66%';await sleep(950);E('transferStep3').classList.add('active');E('transferProgress').style.width='100%';await sleep(750);E('transferResult').hidden=false;E('acceptTransferBtn').hidden=false;E('acceptTransferBtn').focus();
+  }
+  E('acceptTransferBtn').addEventListener('click',()=>{if(!pendingTransferData)return;E('jurisdictionTransfer').hidden=true;const data=pendingTransferData;pendingTransferData=null;showAssignment(data)});
   E('tapBtn').addEventListener('click',async()=>{
-    E('tapBtn').hidden=true;E('status').textContent=t().checking;E('progress').style.width='45%';await sleep(450);
-    try{const data=await api('/case/current?caseId='+encodeURIComponent(caseId));lang=data.language||lang;applyLanguage();E('status').textContent=t().decrypt;E('progress').style.width='75%';await sleep(650);E('name').textContent=data.targetName||t().none;E('authorization').hidden=false;E('reveal').hidden=false;E('status').textContent=t().done;E('fileState').textContent=t().open;E('progress').style.width='100%';window.WWG_TRACK?.('reveal');E('reveal').scrollIntoView({behavior:'smooth',block:'center'})}
-    catch(err){if(err.status===401){localStorage.removeItem(storageKey);token='';showLogin()}else{E('status').textContent=t().bad}}
+    E('tapBtn').hidden=true;E('openFileBtn').disabled=true;E('status').textContent=t().checking;E('progress').style.width='45%';await sleep(450);
+    try{const data=await api('/case/current?caseId='+encodeURIComponent(caseId));lang=data.language||lang;applyLanguage();E('status').textContent=t().decrypt;E('progress').style.width='75%';await sleep(650);if(caseId==='WWG-GMK-0422-049')await runJurisdictionTransfer(data);else showAssignment(data)}
+    catch(err){E('openFileBtn').disabled=false;if(err.status===401){localStorage.removeItem(storageKey);token='';showLogin()}else{E('status').textContent=t().bad}}
   });
   E('openFileBtn').addEventListener('click',()=>E('tapBtn').click());
   E('careerBtn').addEventListener('click',()=>E('careerSummary').scrollIntoView({behavior:'smooth',block:'center'}));
-  E('logoutBtn').addEventListener('click',async()=>{try{await api('/case/logout',{method:'POST'})}catch{}localStorage.removeItem(storageKey);token='';E('personalOffice').hidden=true;E('authorization').hidden=true;E('reveal').hidden=true;showLogin()});
+  E('logoutBtn').addEventListener('click',async()=>{try{await api('/case/logout',{method:'POST'})}catch{}localStorage.removeItem(storageKey);token='';pendingTransferData=null;E('jurisdictionTransfer').hidden=true;E('personalOffice').hidden=true;E('authorization').hidden=true;E('reveal').hidden=true;showLogin()});
   establish();
 })();
