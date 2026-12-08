@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png"/>
 <meta name="apple-mobile-web-app-title" content="WWG"/>
 <script src="/assets/pwa-register.js" defer></script>
+<link rel="stylesheet" href="/assets/admin-forms.css">
 </head>
 <body>
 <header class="admin-header">
@@ -126,6 +127,8 @@
     <div class="stats-cards" id="statsCards"></div>
   </section>
 
+<section class="panel" id="formInbox"><div class="eyebrow">Digitales Formularwesen</div><h2>Amtlicher Posteingang</h2><div class="form-inbox-tools"><input id="inboxSearch" aria-label="Vorgänge suchen" placeholder="Name, Vorgangsnummer, Vordruck"><select id="inboxStatus" aria-label="Status"><option value="">Alle Status</option><option value="received">Eingegangen</option><option value="processing">In Bearbeitung</option><option value="query">Rückfrage</option><option value="approved">Genehmigt</option><option value="rejected">Abgelehnt</option><option value="closed">Erledigt</option><option value="withdrawn">Zurückgenommen</option></select><button class="ghost" id="inboxReload">Aktualisieren</button></div><p id="inboxCount"></p><p id="inboxResult" role="status"></p><div id="inboxList"></div><div class="action-row"><button class="ghost" id="inboxPrev">Zurück</button><span id="inboxPage"></span><button class="ghost" id="inboxNext">Weiter</button></div><div id="inboxDetail"></div></section>
+<section class="panel" id="directorOffice"><div class="eyebrow">Interne Behördenverwaltung</div><h2>Direktorium und Amtsnachfolge</h2><p>Amtierender Direktor: <strong id="directorCurrent">Wird ermittelt …</strong></p><p class="hint">Zukünftige dienstliche Push-Nachrichten gehen an die Geräte des neuen Amtsinhabers. Das administrative Kennwort bleibt unverändert.</p><form id="directorTransfer"><label>Aktenzeichen des Nachfolgers<input id="directorNext" required autocomplete="off"></label><button type="button" class="ghost" id="directorPreview">Nachfolger prüfen</button><p id="directorCandidate"></p><label>Administratives Kennwort<input id="directorPassword" type="password" required autocomplete="current-password"></label><label><input type="checkbox" id="directorCheck" required> Amtsübertragung ausdrücklich bestätigen</label><button class="danger" id="directorConfirm" disabled>Direktorenamt übertragen</button></form><p id="directorResult" role="status"></p></section>
   <p class="updated" id="updated"></p>
 </section>
 </main>
@@ -174,6 +177,7 @@
 
 <script src="/assets/backend-config.js"></script>
 <script src="/assets/admin.js?v=push-archive-3"></script>
+<script src="/assets/admin-forms.js" defer></script>
 <div class="admin-back"><a class="wwg-global-back" href="/">← Zur Zentralen Dienststelle</a></div>
 </body>
 </html>
