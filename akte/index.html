@@ -7,7 +7,7 @@
 <meta content="noindex,nofollow,noarchive" name="robots"/>
 <title>WWG – Wichtelakte</title>
 <link href="/assets/favicon.png" rel="icon" type="image/png"/>
-<link href="/assets/akte-generic.css" rel="stylesheet"/>
+<link href="/assets/akte-generic.css?v=push-ui-2" rel="stylesheet"/>
 <link href="/assets/case-auth.css" rel="stylesheet"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png"/>
@@ -33,9 +33,7 @@
 <section class="personal-office" hidden id="personalOffice">
   <div class="office-status"><div><div class="system-label" id="officeLabel">PERSÖNLICHE DIENSTSTELLE</div><strong id="officeState">Dienstzugang hergestellt</strong></div><span class="office-code">WWG · PERS</span></div>
   <section class="mission-card" id="pushPanel">
-<h2 id="pushHeading">Dienstliche Einsatzmeldungen</h2><p id="pushHint" role="status"></p>
-<button class="tap" type="button" id="pushEnable">Aktivieren</button>
-<button class="tap secondary" type="button" id="pushDisable">Deaktivieren</button>
+<div class="push-switch-row"><span class="push-bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><div class="push-copy"><h2 id="pushHeading">Dienstliche Einsatzmeldungen</h2><p id="pushHint" role="status" aria-live="polite"></p></div><button type="button" id="pushToggle" role="switch" aria-checked="false" aria-labelledby="pushHeading" disabled><span></span></button></div><button type="button" id="pushConfirm" hidden></button>
 </section>
   <section class="career-summary" id="careerSummary">
     <div class="order-preview"><div class="order-stack" id="orderStack"><img src="/assets/orden/grundorden.png" alt=""/><img class="order-layer" data-layer="rays" src="/assets/orden/strahlen.png" alt=""/><img class="order-layer" data-layer="fir" src="/assets/orden/tannenzweige.png" alt=""/><img class="order-layer" data-layer="laurel" src="/assets/orden/lorbeer.png" alt=""/><img class="order-layer" data-layer="jewel" alt=""/><img class="order-layer" data-layer="crown" alt=""/><span class="star-slot star-slot-1"></span><span class="star-slot star-slot-2"></span><span class="star-slot star-slot-3"></span><span class="star-slot star-slot-4"></span></div><div><span id="orderLabel">DIENSTORDEN</span><strong id="orderValue">Ordensstufe 0</strong><small id="orderProgress">0/1</small></div></div>
@@ -99,6 +97,6 @@
 <button class="case-logout" hidden id="logoutBtn" type="button">Gerätezugang aufheben</button>
 <a class="wwg-case-back" href="/" id="backLink">Zur Zentralen Dienststelle</a>
 </main>
-<script src="/assets/backend-config.js"></script><script src="/assets/tracker.js"></script><script src="/assets/akte-generic.js"></script>
+<script src="/assets/backend-config.js"></script><script src="/assets/tracker.js"></script><script src="/assets/akte-generic.js?v=push-ui-2"></script>
 </body>
 </html>

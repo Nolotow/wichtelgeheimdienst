@@ -7,7 +7,7 @@
 <meta content="noindex,nofollow,noarchive" name="robots"/>
 <title>Behördendirektion WWG</title>
 <link href="/assets/favicon.png" rel="icon" type="image/png"/>
-<link href="/assets/admin.css" rel="stylesheet"/>
+<link href="/assets/admin.css?v=push-ui-2" rel="stylesheet"/>
 <link href="/assets/backlink.css" rel="stylesheet"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png"/>
@@ -37,13 +37,13 @@
 
   <section class="panel" id="pushAdminPanel">
     <div class="panel-head"><div><div class="eyebrow">Direktorat</div><h2>Nachrichtenzentrale</h2></div><button type="button" class="ghost" id="pushReload">Aktualisieren</button></div>
-    <form id="pushForm" class="push-form">
-      <label><input type="checkbox" id="pushAll"> Alle aktiven Wichtel</label>
+    <p class="hint">GESICHERTER NACHRICHTENDIENST · Mobile Einsatzmeldungen an registrierte Endgeräte.</p><form id="pushForm" class="push-form">
+      <label class="push-all"><input type="checkbox" id="pushAll"> Alle aktiven Wichtel</label><p id="pushSelection" role="status"></p>
       <fieldset id="pushRecipients"><legend>Empfänger / Testversand (eigene Akte auswählen)</legend><div id="pushPeople"></div></fieldset>
       <label for="pushTitle">Betreff</label><input id="pushTitle" maxlength="100" required>
       <label for="pushBody">Nachricht</label><textarea id="pushBody" maxlength="500" required rows="4"></textarea>
       <div class="push-preview"><small>WWG · Vorschau</small><strong id="pushPreviewTitle"></strong><p id="pushPreviewBody"></p></div>
-      <button type="submit" id="pushSendBtn" disabled>Einsatzmeldung übermitteln</button>
+      <button class="button" type="submit" id="pushSendBtn" disabled>Einsatzmeldung übermitteln</button>
       <p id="pushResult" role="status"></p>
     </form><h3>Versandprotokoll</h3><div id="pushHistory"></div>
   </section>
@@ -173,7 +173,7 @@
 </div>
 
 <script src="/assets/backend-config.js"></script>
-<script src="/assets/admin.js"></script>
+<script src="/assets/admin.js?v=push-ui-2"></script>
 <div class="admin-back"><a class="wwg-global-back" href="/">← Zur Zentralen Dienststelle</a></div>
 </body>
 </html>
