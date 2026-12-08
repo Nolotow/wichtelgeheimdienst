@@ -4,15 +4,33 @@
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#000" name="theme-color"/>
 <title>Sichere Kontaktaufnahme</title>
 <link href="/assets/i18n.css" rel="stylesheet"/>
-<style>*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#ddd;font-family:"Courier New",monospace}main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}.terminal{width:min(620px,100%)}label{display:block;font-size:12px;letter-spacing:.15em;margin-bottom:13px;color:#aaa}input{width:100%;background:#000;border:1px solid #777;color:#eee;padding:14px;font:16px "Courier New",monospace;outline:none}input:focus{border-color:#ddd}button{margin-top:12px;background:#000;border:1px solid #777;color:#ddd;padding:11px 16px;font:bold 13px "Courier New",monospace;cursor:pointer}.msg{min-height:24px;margin-top:24px;font-size:14px;letter-spacing:.04em}.secure-central{display:block;width:max-content;margin:-56px auto 26px;color:#666;text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:14px;letter-spacing:.04em;transition:color .15s}.secure-central:hover,.secure-central:focus-visible{color:#999;outline:none}@media(max-width:600px){.secure-central{margin-top:-44px;font-size:13px}}</style>
+<style>*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#ddd;font-family:"Courier New",monospace}main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}.terminal{width:min(620px,100%)}label{display:block;font-size:12px;letter-spacing:.15em;margin-bottom:13px;color:#aaa}input{width:100%;background:#000;border:1px solid #777;color:#eee;padding:14px;font:16px "Courier New",monospace;outline:none}input:focus{border-color:#ddd}button{margin-top:12px;background:#000;border:1px solid #777;color:#ddd;padding:11px 16px;font:bold 13px "Courier New",monospace;cursor:pointer}.msg{min-height:24px;margin-top:24px;font-size:14px;letter-spacing:.04em}.secure-central{display:block;width:max-content;margin:-56px auto 26px;color:#666;text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:14px;letter-spacing:.04em;transition:color .15s}.secure-central:hover,.secure-central:focus-visible{color:#999;outline:none}@media(max-width:600px){.secure-central{margin-top:-44px;font-size:13px}}.modes{display:flex;gap:20px;margin-bottom:16px;flex-wrap:wrap}.modes label{display:flex;align-items:center;gap:8px;letter-spacing:0;margin:0;font-size:13px}.modes input{width:auto;accent-color:#aaa}.msg a{color:#ddd}.msg p{line-height:1.5}</style>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png"/>
 <meta name="apple-mobile-web-app-title" content="WWG"/>
 <script src="/assets/pwa-register.js" defer></script>
 </head>
 <body>
-<main><form class="terminal" id="dead"><label data-i18n-extra="secure.label" for="code">GESICHERTE EINGABE</label><input autocomplete="off" autofocus="" id="code"/><button data-i18n-extra="secure.submit" type="submit">ÜBERMITTELN</button><div aria-live="polite" class="msg" id="msg"></div></form></main>
+<main><form class="terminal" id="dead"><label data-i18n-extra="secure.label" for="code">GESICHERTE EINGABE</label><div class="modes"><label><input type="radio" name="mode" value="contact" checked/> <span id="contact-label">Kontaktaufnahme</span></label><label><input type="radio" name="mode" value="file"/> <span id="file-label">Aktennummer</span></label></div><input autocomplete="off" autofocus="" id="code"/><button data-i18n-extra="secure.submit" type="submit">ÜBERMITTELN</button><div aria-live="polite" class="msg" id="msg"></div></form></main>
 <a class="secure-central" data-i18n-extra="secure.central" href="/">Zentrale</a>
 <script src="/assets/i18n.js"></script><script src="/assets/i18n-extra.js"></script>
-<script>document.querySelector('#dead').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#msg').textContent=window.WWG_EXTRA_T?.('secure.error')||'Eingabe inkorrekt. Bitte versuchen Sie es erneut!';document.querySelector('#code').value='';document.querySelector('#code').focus()})</script>
+<script>
+(() => {
+ const form=document.querySelector('#dead'), code=document.querySelector('#code'), msg=document.querySelector('#msg'), submit=form.querySelector('button');
+ const en=()=>window.WWGI18N?.getLang?.()==='en';
+ const mode=()=>form.querySelector('[name=mode]:checked').value;
+ // Only released documents belong here. Never include private data.
+ const records={'KRA-AKT-001':{title:'Grundsatzbericht zum Krampus-Phänomen',classification:'GEHEIM',status:'pending'}};
+ function sync(){document.querySelector('#contact-label').textContent=en()?'Contact':'Kontaktaufnahme';document.querySelector('#file-label').textContent=en()?'File number':'Aktennummer';submit.textContent=mode()==='file'?(en()?'RETRIEVE FILE':'AKTE ABRUFEN'):(en()?'TRANSMIT':'ÜBERMITTELN');code.placeholder=mode()==='file'?'KRA-AKT-001':'';}
+ form.querySelectorAll('[name=mode]').forEach(r=>r.addEventListener('change',()=>{code.value='';msg.replaceChildren();sync();code.focus()}));
+ window.addEventListener('wwg-languagechange',sync);document.addEventListener('DOMContentLoaded',sync);sync();
+ form.addEventListener('submit',e=>{e.preventDefault();const id=code.value.trim().toUpperCase();msg.replaceChildren();if(mode()==='file'){
+ const record=Object.hasOwn(records,id)?records[id]:null;
+ if(!record||record.status==='blocked'){msg.textContent=en()?'NO RELEASED RECORD FOUND.':'KEIN FREIGEGEBENER DATENSATZ GEFUNDEN.';return;}
+ const p=document.createElement('p');p.textContent=id+' — '+record.title;msg.append(p);
+ const status=document.createElement('p');status.textContent=record.status==='pending'?(en()?'Document not yet available.':'Dokument noch nicht im Archiv hinterlegt.'):record.classification;msg.append(status);
+ if(record.status==='released'){for(const [url,label] of [[record.html,en()?'Read file':'Akte online lesen'],[record.pdf,en()?'Download PDF':'PDF herunterladen']]){if(!url)continue;const a=document.createElement('a');a.href=url;a.textContent=label;const line=document.createElement('p');line.append(a);msg.append(line);}}
+ }else{msg.textContent=window.WWG_EXTRA_T?.('secure.error')||'Eingabe inkorrekt. Bitte versuchen Sie es erneut!';code.value='';code.focus();}});
+})();
+</script>
 </body></html>
