@@ -1,0 +1,1240 @@
+{
+  "schemaVersion": 1,
+  "language": "de",
+  "categories": {
+    "gift": "Geschenkebeschaffung und Geschenkewert",
+    "security": "Geheimhaltung und operative Aufklärung",
+    "logistics": "Bescherung und Geschenklogistik",
+    "law": "Wichtelrechtliche Verwaltungsverfahren",
+    "registry": "Dienstausweise, Sicherheit und Registerwesen",
+    "children": "Wichtelregister Minderjährige"
+  },
+  "forms": [
+    {
+      "id": "WWG-F-01",
+      "category": "gift",
+      "title": "Antrag auf Ausnahmegenehmigung zur Überschreitung der Geschenkobergrenze",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          16,
+          25,
+          35
+        ],
+        "WWGDV": [
+          32,
+          92,
+          105
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "gift",
+          "label": "Geschenk",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "total",
+          "label": "Maßgeblicher Gesamtwert in EUR",
+          "type": "money",
+          "required": true,
+          "min": 0
+        },
+        {
+          "key": "reason",
+          "label": "Begründung des Härtefalls",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "link",
+          "label": "Kauflink",
+          "type": "url",
+          "required": false,
+          "maxLength": 2048
+        }
+      ],
+      "notice": "Eine Antragstellung erlaubt keine Überschreitung. Eine Ausnahme kommt nur nach Maßgabe der Härtefallklausel in Betracht."
+    },
+    {
+      "id": "WWG-F-11",
+      "category": "gift",
+      "title": "Anzeige der Nichtverfügbarkeit eines gemeldeten Wunsches",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          24
+        ],
+        "WWGDV": [
+          21,
+          52
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "wish",
+          "label": "Wunsch",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "reason",
+          "label": "Grund der Nichtverfügbarkeit",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "available",
+          "label": "Voraussichtlich verfügbar ab",
+          "type": "date",
+          "required": false
+        },
+        {
+          "key": "help",
+          "label": "Erbetene Unterstützung",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-12",
+      "category": "gift",
+      "title": "Anzeige der zwischenzeitlichen Selbstbeschaffung durch die Zielperson",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          23
+        ],
+        "WWGDV": [
+          18,
+          53
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "item",
+          "label": "Gegenstand",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "certainty",
+          "label": "Erkenntnisstand",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Vermutet",
+            "Bestätigt"
+          ]
+        },
+        {
+          "key": "bought",
+          "label": "Bereits durch Wichtel beschafft?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Ja",
+            "Nein"
+          ]
+        },
+        {
+          "key": "extra",
+          "label": "Ergänzende Angaben",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-14",
+      "category": "gift",
+      "title": "Antrag auf Feststellung des maßgeblichen Wertes einer Eigenanfertigung",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          18
+        ],
+        "WWGDV": [
+          40,
+          108
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "description",
+          "label": "Beschreibung",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "materials",
+          "label": "Materialkosten in EUR",
+          "type": "money",
+          "required": true,
+          "min": 0
+        },
+        {
+          "key": "hours",
+          "label": "Arbeitsstunden",
+          "type": "number",
+          "required": false,
+          "min": 0
+        },
+        {
+          "key": "comparison",
+          "label": "Vergleichswert in EUR",
+          "type": "money",
+          "required": false,
+          "min": 0
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-15",
+      "category": "gift",
+      "title": "Antrag auf Zulassung gemeinschaftlicher Geschenkebeschaffung",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          19
+        ],
+        "WWGDV": [
+          45
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "item",
+          "label": "Geschenk",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "total",
+          "label": "Gesamtwert in EUR",
+          "type": "money",
+          "required": true,
+          "min": 0
+        },
+        {
+          "key": "participants",
+          "label": "Beteiligte",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "share",
+          "label": "Eigener Anteil in EUR",
+          "type": "money",
+          "required": true,
+          "min": 0
+        },
+        {
+          "key": "reason",
+          "label": "Begründung",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-16",
+      "category": "gift",
+      "title": "Anzeige einer unzureichenden Wichtelwunschmeldung",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          6,
+          7,
+          25,
+          26
+        ],
+        "WWGDV": [
+          15,
+          20,
+          22
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Art",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Keine Wunschmeldung",
+            "Unbestimmt",
+            "Nicht realisierbar",
+            "Über der Wertgrenze"
+          ]
+        },
+        {
+          "key": "extra",
+          "label": "Erläuterung",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-17",
+      "category": "gift",
+      "title": "Antrag auf Prüfung der Geschenkgeeignetheit",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          20,
+          21,
+          22,
+          34
+        ],
+        "WWGDV": [
+          105
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "item",
+          "label": "Geschenk",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "doubt",
+          "label": "Zweifel an der Geeignetheit",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "link",
+          "label": "Kauflink",
+          "type": "url",
+          "required": false,
+          "maxLength": 2048
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-18",
+      "category": "gift",
+      "title": "Anzeige einer nachträglichen Geschenkbeeinträchtigung",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          20,
+          23,
+          24
+        ],
+        "WWGDV": [
+          48,
+          49,
+          50,
+          52,
+          97,
+          98
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "item",
+          "label": "Geschenk",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "kind",
+          "label": "Art der Beeinträchtigung",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "replacement",
+          "label": "Ersatzbeschaffung möglich?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Ja",
+            "Nein",
+            "Unklar"
+          ]
+        },
+        {
+          "key": "extra",
+          "label": "Ergänzende Angaben",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-04",
+      "category": "security",
+      "title": "Anzeige einer drohenden Wichtelenttarnung",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          13,
+          14,
+          15
+        ],
+        "WWGDV": [
+          29,
+          81,
+          109
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "cause",
+          "label": "Ursache",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "risk",
+          "label": "Gefährdungsgrad",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Gering",
+            "Mittel",
+            "Hoch"
+          ]
+        },
+        {
+          "key": "facts",
+          "label": "Sachverhalt",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-05",
+      "category": "security",
+      "title": "Anzeige einer erfolgten Wichtelenttarnung",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          13,
+          31,
+          33
+        ],
+        "WWGDV": [
+          85
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "time",
+          "label": "Zeitpunkt",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "key": "recipient",
+          "label": "Kenntniserlangende Person",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "cause",
+          "label": "Ursache",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "facts",
+          "label": "Sachverhalt",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-09",
+      "category": "security",
+      "title": "Amtshilfeersuchen",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          3,
+          9,
+          34
+        ],
+        "WWGDV": [
+          115
+        ]
+      },
+      "targetRequired": false,
+      "fields": [
+        {
+          "key": "request",
+          "label": "Erbetene Auskunft oder Unterstützung",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "known",
+          "label": "Bisherige Erkenntnisse",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        },
+        {
+          "key": "deadline",
+          "label": "Benötigt bis",
+          "type": "date",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-13",
+      "category": "security",
+      "title": "Ersuchen um verdeckte Größenfeststellung",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          9,
+          10,
+          27
+        ],
+        "WWGDV": [
+          13,
+          59,
+          115
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Art der Größe",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "item",
+          "label": "Gegenstand",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "notes",
+          "label": "Hinweise",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-25",
+      "category": "security",
+      "title": "Antrag auf vorzeitige Offenlegung der Wichtelidentität",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          13,
+          30,
+          35
+        ],
+        "WWGDV": [
+          76,
+          78
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "recipient",
+          "label": "Gegenüber wem?",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "when",
+          "label": "Geplanter Zeitpunkt",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "key": "reason",
+          "label": "Begründung",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-26",
+      "category": "security",
+      "title": "Anzeige des Verdachts einer Wichtelordnungswidrigkeit",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          31,
+          32,
+          33
+        ],
+        "WWGDV": []
+      },
+      "targetRequired": false,
+      "fields": [
+        {
+          "key": "person",
+          "label": "Betroffene Person",
+          "type": "text",
+          "required": false,
+          "maxLength": 250
+        },
+        {
+          "key": "violation",
+          "label": "Vermuteter Verstoß",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "facts",
+          "label": "Sachverhalt",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "time",
+          "label": "Zeitpunkt",
+          "type": "datetime",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-30",
+      "category": "security",
+      "title": "Anzeige einer unzulässigen Gegenaufklärungsmaßnahme der Zielperson",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          13,
+          34
+        ],
+        "WWGDV": [
+          104
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Art der Maßnahme",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "facts",
+          "label": "Sachverhalt",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "risk",
+          "label": "Gefährdungsgrad",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Gering",
+            "Mittel",
+            "Hoch"
+          ]
+        }
+      ],
+      "notice": "Die rechtliche Bewertung erfolgt durch die Behördenleitung."
+    },
+    {
+      "id": "WWG-F-20",
+      "category": "logistics",
+      "title": "Anzeige einer voraussichtlich verspäteten Geschenkbereitstellung",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          28
+        ],
+        "WWGDV": [
+          47
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "cause",
+          "label": "Ursache",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "date",
+          "label": "Voraussichtlicher Bereitstellungstermin",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "interim",
+          "label": "Zwischenlösung",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-21",
+      "category": "logistics",
+      "title": "Antrag auf abweichende Durchführung der Geschenkübergabe",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          29,
+          30,
+          35
+        ],
+        "WWGDV": [
+          71,
+          72,
+          76
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "person",
+          "label": "Verhinderte Person",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Wichtel",
+            "Zielperson",
+            "Beide"
+          ]
+        },
+        {
+          "key": "reason",
+          "label": "Begründung",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "date",
+          "label": "Geplanter Übergabetermin",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "method",
+          "label": "Art der Übergabe",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-22",
+      "category": "logistics",
+      "title": "Antrag auf Befreiung von der blickdichten Verpackungspflicht",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          29,
+          35
+        ],
+        "WWGDV": [
+          64,
+          65,
+          70
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "item",
+          "label": "Geschenk",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "reason",
+          "label": "Begründung",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "alternative",
+          "label": "Alternative Verdeckung",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-23",
+      "category": "logistics",
+      "title": "Anzeige einer fehlerhaften Geschenkzuordnung",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          29
+        ],
+        "WWGDV": [
+          68,
+          74
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "item",
+          "label": "Geschenk",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "recipient",
+          "label": "Tatsächlicher Empfänger",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "opened",
+          "label": "Bereits geöffnet?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Ja",
+            "Nein",
+            "Unklar"
+          ]
+        },
+        {
+          "key": "extra",
+          "label": "Ergänzende Angaben",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-24",
+      "category": "logistics",
+      "title": "Anzeige eines am Bescherungsort nicht verfügbaren Wichtelgeschenks",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          28,
+          29
+        ],
+        "WWGDV": [
+          71,
+          73
+        ]
+      },
+      "targetRequired": true,
+      "fields": [
+        {
+          "key": "cause",
+          "label": "Ursache",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "location",
+          "label": "Aktueller Verbleib",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "date",
+          "label": "Frühestmögliche Übergabe",
+          "type": "date",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-03",
+      "category": "law",
+      "title": "Antrag auf verbindliche Wichtelauskunft",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          34
+        ],
+        "WWGDV": [
+          106,
+          107
+        ]
+      },
+      "targetRequired": false,
+      "fields": [
+        {
+          "key": "question",
+          "label": "Rechtsfrage",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "facts",
+          "label": "Sachverhalt",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "provision",
+          "label": "Betroffene Vorschrift",
+          "type": "text",
+          "required": false,
+          "maxLength": 250
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-07",
+      "category": "law",
+      "title": "Wichtelwiderspruch",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          34
+        ],
+        "WWGDV": [
+          111,
+          112
+        ]
+      },
+      "targetRequired": false,
+      "fields": [
+        {
+          "key": "decision",
+          "label": "Angegriffener Bescheid",
+          "type": "decision",
+          "required": true
+        },
+        {
+          "key": "reason",
+          "label": "Begründung",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "outcome",
+          "label": "Beantragte Entscheidung",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-10",
+      "category": "law",
+      "title": "Antrag auf Zulassung eines wichtelrechtlichen Härtefalls",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          35
+        ],
+        "WWGDV": [
+          105
+        ]
+      },
+      "targetRequired": false,
+      "fields": [
+        {
+          "key": "obligation",
+          "label": "Betroffene Verpflichtung",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "facts",
+          "label": "Besondere Umstände",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "exception",
+          "label": "Beantragte Ausnahme",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-33",
+      "category": "law",
+      "title": "Antrag auf vorübergehende Aussetzung der Teilnahme",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          3,
+          35
+        ],
+        "WWGDV": []
+      },
+      "targetRequired": false,
+      "fields": [
+        {
+          "key": "year",
+          "label": "Wichteljahr",
+          "type": "year",
+          "required": true
+        },
+        {
+          "key": "reason",
+          "label": "Begründung",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        },
+        {
+          "key": "extra",
+          "label": "Ergänzende Angaben",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-27",
+      "category": "registry",
+      "title": "Verlustanzeige eines Dienstausweises",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          3,
+          13
+        ],
+        "WWGDV": [
+          78
+        ]
+      },
+      "targetRequired": false,
+      "fields": [
+        {
+          "key": "time",
+          "label": "Zeitpunkt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "key": "facts",
+          "label": "Umstände des Verlusts",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "access",
+          "label": "Zugriff Dritter möglich?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Ja",
+            "Nein",
+            "Unklar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-28",
+      "category": "registry",
+      "title": "Meldung eines Sicherheitsvorfalls mit optionaler Beantragung eines Ersatzdienstausweises",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          3,
+          13
+        ],
+        "WWGDV": [
+          78,
+          82,
+          83
+        ]
+      },
+      "targetRequired": false,
+      "fields": [
+        {
+          "key": "kind",
+          "label": "Art des Vorfalls",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "facts",
+          "label": "Sachverhalt",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "affected",
+          "label": "Betroffene Informationen (keine Zugangsdaten)",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        },
+        {
+          "key": "replacement",
+          "label": "Ersatzdienstausweis beantragen?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Ja",
+            "Nein"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WWG-F-31",
+      "category": "registry",
+      "title": "Antrag auf Änderung persönlicher Zugangsdaten",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          3,
+          13
+        ],
+        "WWGDV": []
+      },
+      "targetRequired": false,
+      "fields": [
+        {
+          "key": "reason",
+          "label": "Begründung",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "key": "extra",
+          "label": "Ergänzende Angaben",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        }
+      ],
+      "notice": "Keine Passwörter oder geheimen Zugangsdaten eingeben. Die Änderung erfolgt separat."
+    },
+    {
+      "id": "WWG-F-32",
+      "category": "registry",
+      "title": "Antrag auf Berichtigung personenbezogener Registerdaten",
+      "version": 1,
+      "legalBasis": {
+        "WWGG": [
+          3
+        ],
+        "WWGDV": []
+      },
+      "targetRequired": false,
+      "fields": [
+        {
+          "key": "field",
+          "label": "Zu berichtigendes Registerfeld",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "correct",
+          "label": "Korrekte Angabe",
+          "type": "text",
+          "required": true,
+          "maxLength": 250
+        },
+        {
+          "key": "extra",
+          "label": "Ergänzende Angaben",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 5000
+        }
+      ]
+    }
+  ],
+  "existingPrintForms": [
+    {
+      "id": "WWG-EA-K 2/2026",
+      "title": "Erweiterte Elternauskunft",
+      "category": "children"
+    },
+    {
+      "id": "WRK 1/2026",
+      "title": "Wichtelregistereintrag Kleinkind",
+      "category": "children"
+    }
+  ]
+}
