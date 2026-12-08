@@ -7,7 +7,7 @@
 <meta content="noindex,nofollow,noarchive" name="robots"/>
 <title>Behördendirektion WWG</title>
 <link href="/assets/favicon.png" rel="icon" type="image/png"/>
-<link href="/assets/admin.css?v=push-ui-2" rel="stylesheet"/>
+<link href="/assets/admin.css?v=push-archive-3" rel="stylesheet"/>
 <link href="/assets/backlink.css" rel="stylesheet"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png"/>
@@ -45,7 +45,7 @@
       <div class="push-preview"><small>WWG · Vorschau</small><strong id="pushPreviewTitle"></strong><p id="pushPreviewBody"></p></div>
       <button class="button" type="submit" id="pushSendBtn" disabled>Einsatzmeldung übermitteln</button>
       <p id="pushResult" role="status"></p>
-    </form><h3>Versandprotokoll</h3><div id="pushHistory"></div>
+    </form><h3>Versandprotokoll</h3><div class="archive-tools"><label>Suche <input id="archiveSearch" type="search" maxlength="200" placeholder="Betreff oder Nachricht"></label><label>Zustellstatus <select id="archiveStatus"><option value="">Alle</option><option value="sent">Angenommen</option><option value="pending">Ausstehend</option><option value="sending">In Versand</option><option value="failed">Fehlgeschlagen</option><option value="expired">Abgelaufen</option><option value="none">Keine Geräte</option></select></label><button type="button" id="archiveDelete" disabled>Auswahl löschen</button></div><p class="hint">Nur abgeschlossene manuelle Meldungen können gelöscht werden. Automatische Jahresmeldungen bleiben als Versandnachweis erhalten.</p><div id="pushHistory"></div><p id="archiveResult" role="status"></p><div class="archive-nav"><button type="button" id="archivePrev">Zurück</button><span id="archivePage"></span><button type="button" id="archiveNext">Weiter</button></div>
   </section>
   <section class="panel draw-panel">
     <div class="panel-head">
@@ -173,7 +173,7 @@
 </div>
 
 <script src="/assets/backend-config.js"></script>
-<script src="/assets/admin.js?v=push-ui-2"></script>
+<script src="/assets/admin.js?v=push-archive-3"></script>
 <div class="admin-back"><a class="wwg-global-back" href="/">← Zur Zentralen Dienststelle</a></div>
 </body>
 </html>
