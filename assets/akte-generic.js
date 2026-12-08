@@ -39,7 +39,7 @@
     E('caseId').textContent=caseId||'–';
     if(!(await loadPublicLanguage())){showLogin(t().unknown);return}
     if(!token){showLogin();return}
-    try{const s=await api('/case/session');if(s.caseId!==caseId)throw new Error();lang=s.language||lang;applyLanguage();E('caseLoginForm').hidden=true;E('logoutBtn').hidden=false;E('personalOffice').hidden=false;E('status').textContent=t().ready;E('fileState').textContent=t().ready;E('tapBtn').hidden=true;E('progress').style.width='25%';E('securityDetails').open=false;await loadGame()}
+    try{const s=await api('/case/session');if(s.caseId!==caseId)throw new Error();lang=s.language||lang;applyLanguage();E('caseLoginForm').hidden=true;E('logoutBtn').hidden=false;E('personalOffice').hidden=false;E('status').textContent=t().ready;E('fileState').textContent=t().ready;E('tapBtn').hidden=true;E('progress').style.width='25%';E('securityDetails').open=false;refreshPush();await loadGame()}
     catch{localStorage.removeItem(storageKey);token='';showLogin()}
   }
   E('caseLoginForm').addEventListener('submit',async e=>{
@@ -83,6 +83,17 @@
   E('careerBtn').addEventListener('click',openCareerFile);
   E('careerCloseBtn').addEventListener('click',closeCareerFile);
   E('careerFileCloseBtn').addEventListener('click',closeCareerFile);
-  E('logoutBtn').addEventListener('click',async()=>{try{await api('/case/logout',{method:'POST'})}catch{}localStorage.removeItem(storageKey);token='';pendingTransferData=null;E('jurisdictionTransfer').hidden=true;E('personalOffice').hidden=true;E('authorization').hidden=true;E('reveal').hidden=true;showLogin()});
+  E('logoutBtn').addEventListener('click',async()=>{try{await disablePush();}catch(e){if(!confirm(pushText().logoutWarning))return;}try{await api('/case/logout',{method:'POST'})}catch{}localStorage.removeItem(storageKey);token='';pendingTransferData=null;E('jurisdictionTransfer').hidden=true;E('personalOffice').hidden=true;E('authorization').hidden=true;E('reveal').hidden=true;showLogin()});
+  const pushLabels={
+    de:['Dienstliche Einsatzmeldungen','Aktivieren','Deaktivieren','Einsatzmeldungen für diese Akte aktivieren. Auf dem iPhone zuerst zum Home-Bildschirm hinzufügen.','Auf diesem Gerät ist ein Push-Abonnement vorhanden. Aktivieren bestätigt die Zuordnung zu dieser Akte.','Nicht verfügbar oder vom Browser blockiert.','Einsatzmeldungen aktiviert.','Einsatzmeldungen deaktiviert.','Vorgang fehlgeschlagen. Bitte erneut versuchen.','Push-Abmeldung fehlgeschlagen. Trotzdem abmelden?'],
+    pt:['Comunicados de serviço','Ativar','Desativar','Ative os comunicados deste processo. No iPhone, adicione o app à tela de início primeiro.','Já existe uma assinatura neste dispositivo. Ativar confirma a associação a este processo.','Indisponível ou bloqueado pelo navegador.','Comunicados ativados.','Comunicados desativados.','Falha. Tente novamente.','Falha ao desativar notificações. Sair mesmo assim?'],
+    en:['Service notifications','Enable','Disable','Enable notifications for this file. On iPhone, add the app to the Home Screen first.','A subscription exists on this device. Enable confirms association with this file.','Unavailable or blocked by the browser.','Notifications enabled.','Notifications disabled.','Operation failed. Please try again.','Could not disable notifications. Log out anyway?']};
+  function pushText(){const a=pushLabels[lang]||pushLabels.de;return {a,logoutWarning:a[9]}}
+  function pushSupported(){return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;}
+  async function pushRegistration(){const r=await navigator.serviceWorker.getRegistration('/');if(r?.active)return r;return Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),10000))]);}
+  async function refreshPush(){const {a}=pushText();E('pushHeading').textContent=a[0];E('pushEnable').textContent=a[1];E('pushDisable').textContent=a[2];const supported=pushSupported();E('pushEnable').disabled=!supported;E('pushDisable').disabled=!supported;E('pushHint').textContent=supported?a[3]:a[5];if(supported)try{const r=await pushRegistration();if(await r.pushManager.getSubscription())E('pushHint').textContent=a[4]}catch{}}
+  async function disablePush(){if(!pushSupported())return;const r=await pushRegistration(),s=await r.pushManager.getSubscription();if(s){await api('/push/subscription',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:s.endpoint})});await s.unsubscribe();}}
+  async function pushAction(enable){const {a}=pushText();E('pushEnable').disabled=E('pushDisable').disabled=true;try{if(enable){if(await Notification.requestPermission()!=='granted'){E('pushHint').textContent=a[5];return;}const r=await pushRegistration();const {publicKey}=await api('/push/subscription');const key=Uint8Array.from(atob(publicKey.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(publicKey.length/4)*4,'=')),c=>c.charCodeAt(0));let s=await r.pushManager.getSubscription();if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});await api('/push/subscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(s.toJSON())});}else await disablePush();E('pushHint').textContent=enable?a[6]:a[7];}catch{E('pushHint').textContent=a[8]}finally{E('pushEnable').disabled=E('pushDisable').disabled=false}}
+  E('pushEnable').addEventListener('click',()=>pushAction(true));E('pushDisable').addEventListener('click',()=>pushAction(false));
   establish();
 })();

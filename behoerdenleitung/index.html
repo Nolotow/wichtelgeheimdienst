@@ -35,6 +35,18 @@
     <article class="summary-card"><span>Offene Zuordnungen</span><strong id="unmappedCount">–</strong></article>
   </div>
 
+  <section class="panel" id="pushAdminPanel">
+    <div class="panel-head"><div><div class="eyebrow">Direktorat</div><h2>Nachrichtenzentrale</h2></div><button type="button" class="ghost" id="pushReload">Aktualisieren</button></div>
+    <form id="pushForm" class="push-form">
+      <label><input type="checkbox" id="pushAll"> Alle aktiven Wichtel</label>
+      <fieldset id="pushRecipients"><legend>Empfänger / Testversand (eigene Akte auswählen)</legend><div id="pushPeople"></div></fieldset>
+      <label for="pushTitle">Betreff</label><input id="pushTitle" maxlength="100" required>
+      <label for="pushBody">Nachricht</label><textarea id="pushBody" maxlength="500" required rows="4"></textarea>
+      <div class="push-preview"><small>WWG · Vorschau</small><strong id="pushPreviewTitle"></strong><p id="pushPreviewBody"></p></div>
+      <button type="submit" id="pushSendBtn" disabled>Einsatzmeldung übermitteln</button>
+      <p id="pushResult" role="status"></p>
+    </form><h3>Versandprotokoll</h3><div id="pushHistory"></div>
+  </section>
   <section class="panel draw-panel">
     <div class="panel-head">
       <div><div class="eyebrow">Jährliches Zuteilungsverfahren</div><h2>Nachrichtendienstliche Neueinteilung</h2></div>

@@ -36,6 +36,7 @@
       gate.classList.add('hidden');dash.classList.remove('hidden');
       selectedDrawYear=nextOperationalDrawYear();
       render();
+      loadPush();
       $('#updated').textContent='Lagebild aktualisiert: '+new Date().toLocaleString('de-DE');
     }catch(e){deny();}
   }
@@ -156,5 +157,13 @@
   $('#refreshBtn').addEventListener('click',load);
   $('#logoutBtn').addEventListener('click',()=>{sessionStorage.removeItem('wwg_admin_token');location.href='/';});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#targetModal').classList.contains('hidden'))closeTargetModal();if(!$('#drawModal').classList.contains('hidden'))closeDrawModal();}});
+  const pushForm=$('#pushForm'),pushOut=$('#pushResult');
+  let pushPeople=[];
+  async function loadPush(){try{const d=await api('/admin/push');pushPeople=d.people||[];$('#pushPeople').innerHTML=pushPeople.map(p=>`<label><input type="checkbox" name="pushPerson" value="${esc(p.id)}"> ${esc(p.name)} (${Number(p.devices)} Geräte)</label>`).join('');$('#pushAll').checked=false;$('#pushRecipients').disabled=false;const groups=new Map();for(const m of d.messages||[]){if(!groups.has(m.id))groups.set(m.id,{...m,counts:[]});if(m.status)groups.get(m.id).counts.push(`${({sent:'Vom Push-Dienst angenommen',pending:'Ausstehend',sending:'In Versand',failed:'Fehlgeschlagen',expired:'Abgelaufen'})[m.status]||m.status}: ${Number(m.count)}`)}$('#pushHistory').innerHTML=[...groups.values()].map(m=>`<div class="push-history-item"><strong>${esc(m.title)}</strong><small>${esc(fmt(m.created_at))} · ${esc(m.counts.join(' · ')||'Keine registrierten Geräte')}</small></div>`).join('')||'Noch keine Nachrichten.';$('#pushSendBtn').disabled=false;}catch(e){pushOut.textContent=e.message;$('#pushSendBtn').disabled=true;}}
+  $('#pushReload').addEventListener('click',loadPush);
+  $('#pushAll').addEventListener('change',()=>{$('#pushRecipients').disabled=$('#pushAll').checked});
+  function pushPreview(){$('#pushPreviewTitle').textContent=$('#pushTitle').value||'Betreff';$('#pushPreviewBody').textContent=$('#pushBody').value||'Nachrichtentext'}
+  pushForm.addEventListener('input',pushPreview);pushPreview();
+  pushForm.addEventListener('submit',async e=>{e.preventDefault();const all=$('#pushAll').checked,ids=[...document.querySelectorAll('[name="pushPerson"]:checked')].map(x=>x.value),title=$('#pushTitle').value.trim(),body=$('#pushBody').value.trim();const targets=pushPeople.filter(p=>all||ids.includes(p.id));if(!targets.length||!title||!body){pushOut.textContent='Empfänger, Betreff und Nachricht erforderlich.';return}if(!confirm(`Nachricht an ${targets.length} Wichtel (${targets.reduce((n,p)=>n+Number(p.devices),0)} registrierte Geräte) übermitteln?`))return;$('#pushSendBtn').disabled=true;try{await api('/admin/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({all,ids,title,body})});pushOut.textContent='Versandauftrag angelegt. Zustellstatus siehe Protokoll.';await loadPush();}catch(e){pushOut.textContent=e.message;$('#pushSendBtn').disabled=false;}});
   load();
 })();
